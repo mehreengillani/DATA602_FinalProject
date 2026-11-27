@@ -38,7 +38,7 @@ CSS = """
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textarea {
       font-family: 'Inter', system-ui, sans-serif !important;}
-  .block-container {padding-top: 2.6rem; max-width: 1220px;}
+  .block-container {padding-top: 3.6rem; max-width: 1220px;}
   h1, h2, h3, h4 {font-family: 'Inter', sans-serif !important; letter-spacing: -0.02em;}
   h1 {font-weight: 800 !important;}
   h4 {font-weight: 700 !important;}
@@ -52,7 +52,7 @@ CSS = """
       padding: .85rem 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.04);}
   div[data-testid="stMetricLabel"] p {color:#6b7280; font-weight:600; font-size:.8rem;
       text-transform: uppercase; letter-spacing:.05em;}
-  div[data-testid="stMetricValue"] {font-size: 1.65rem; font-weight: 800; color:#13294b;}
+  div[data-testid="stMetricValue"] {font-size: 1.5rem; font-weight: 800; color:#13294b;}
 
   /* bordered containers become cards */
   div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > div[data-testid="stVerticalBlock"]) {
@@ -84,6 +84,10 @@ CSS = """
   .hero .eyebrow {font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.9;}
   .hero h1 {color:#fff !important; font-size:2.5rem; margin:.15rem 0 .2rem 0; padding:0; line-height:1.1;}
   .hero p {font-size:1.05rem; opacity:.95; margin:.6rem 0 1rem 0; max-width:720px; position:relative; z-index:1;}
+  .hero.compact {padding:1.5rem 2rem 1.3rem; border-radius:18px; margin-bottom:1.2rem;}
+  .hero.compact h1 {font-size:1.9rem;}
+  .hero.compact img {width:48px; height:48px; border-radius:13px;}
+  .hero.compact p {margin:.5rem 0 0 0; font-size:.98rem;}
   .chips {display:flex; flex-wrap:wrap; gap:.5rem; position:relative; z-index:1;}
   .chip {background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); padding:.3rem .75rem;
          border-radius:99px; font-size:.85rem; font-weight:600; backdrop-filter: blur(4px);}
@@ -115,21 +119,20 @@ def inject_css():
 
 
 def page_header(kicker: str, title: str, subtitle: str | None = None):
-    st.markdown(
-        f'<div class="kicker">{kicker}</div>'
-        f'<div class="ph"><img src="{_svg_data_uri(str(LOGO))}"/><h1>{title}</h1></div>'
-        + (f'<div class="ph-sub">{subtitle}</div>' if subtitle else ""),
-        unsafe_allow_html=True)
+    """Same navy banner as the Overview page, in a compact size, for every other page."""
+    hero(kicker, title, subtitle or "", [], compact=True)
 
 
-def hero(eyebrow: str, title: str, body: str, chips: list[str]):
+def hero(eyebrow: str, title: str, body: str, chips: list[str], compact: bool = False):
     chip_html = "".join(f'<span class="chip">{c}</span>' for c in chips)
+    chips_div = f'<div class="chips">{chip_html}</div>' if chips else ""
+    body_p = f"<p>{body}</p>" if body else ""
     st.markdown(f"""
-<div class="hero">
+<div class="hero{' compact' if compact else ''}">
   <div class="row"><img src="{_svg_data_uri(str(LOGO))}"/>
     <div><div class="eyebrow">{eyebrow}</div><h1>{title}</h1></div></div>
-  <p>{body}</p>
-  <div class="chips">{chip_html}</div>
+  {body_p}
+  {chips_div}
 </div>""", unsafe_allow_html=True)
 
 

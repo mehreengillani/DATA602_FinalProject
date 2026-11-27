@@ -56,7 +56,7 @@ pct = (peers.price < p["median"]).mean() if len(peers) else np.nan
 with right:
     k = st.columns(3)
     k[0].metric("Estimated price / night", money(p["median"]))
-    k[1].metric("80% range", f"{money(p.q10)} – {money(p.q90)}")
+    k[1].metric("80% range", f"{money(p.q10)}–{money(p.q90)}")
     k[2].metric("Local percentile", f"{pct * 100:.0f}th" if pct == pct else "n/a",
                 help=f"Share of {room.lower()} listings in {city} priced below this estimate.")
 
