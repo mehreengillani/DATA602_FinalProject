@@ -1,0 +1,63 @@
+{
+  "cv": "5-fold GroupKFold on host_id",
+  "n_rows": 80271,
+  "models": {
+    "Baseline: city x room median": {
+      "r2_log": 0.4094126890785824,
+      "r2_dollar": 0.09533143829645685,
+      "mae_dollar": 105.0973710747805,
+      "median_ape": 0.38937741822018984,
+      "within_25pct": 0.33080440009467926,
+      "fit_seconds": 0.2
+    },
+    "Ridge regression": {
+      "r2_log": 0.556658147698951,
+      "r2_dollar": 0.30667636737540904,
+      "mae_dollar": 91.9468067291298,
+      "median_ape": 0.3353294363356757,
+      "within_25pct": 0.38498336883806106,
+      "fit_seconds": 0.7
+    },
+    "Random forest": {
+      "r2_log": 0.6227787765656596,
+      "r2_dollar": 0.43365012402738234,
+      "mae_dollar": 82.84831148391116,
+      "median_ape": 0.2941562212899191,
+      "within_25pct": 0.43622229696901743,
+      "fit_seconds": 51.4
+    },
+    "Hist gradient boosting": {
+      "r2_log": 0.6268251968574798,
+      "r2_dollar": 0.4329581417767142,
+      "mae_dollar": 83.26621653664662,
+      "median_ape": 0.29934021617627904,
+      "within_25pct": 0.4271156457500218,
+      "fit_seconds": 24.1
+    }
+  },
+  "random_split_histgb": {
+    "r2_log": 0.7161845811316156,
+    "r2_dollar": 0.527967456034949,
+    "mae_dollar": 73.85159269551416,
+    "median_ape": 0.2502042892232141,
+    "within_25pct": 0.4997944463131143,
+    "fit_seconds": 20.7
+  },
+  "v1_style_correct_parsing": {
+    "random_split": 0.5939575506681272,
+    "group_split": 0.526258453757573,
+    "cap": 1350.0
+  },
+  "v1_reported": {
+    "SVM (sample)": 0.3729,
+    "Linear regression": 0.4753,
+    "KNN": 0.495,
+    "Gradient boosting": 0.5669,
+    "Random forest": 0.6144,
+    "HistGB": 0.6301
+  },
+  "interval_80_raw_coverage": 0.6909996885705387,
+  "interval_80_coverage": 0.8018562352061791,
+  "interval_80_median_ratio": 3.584074728352281,
+  "interval_adjust_log": 0.1269905622757023
+}

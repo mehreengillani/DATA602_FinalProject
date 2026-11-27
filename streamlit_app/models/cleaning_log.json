@@ -1,0 +1,56 @@
+{
+  "raw_rows": 86186,
+  "raw_cols": 23,
+  "price_missing_naive_parse": 0.2955,
+  "price_missing_true": 0.0629,
+  "price_missing_by_city_naive": {
+    "Amsterdam": 0.0,
+    "Dublin": 0.583,
+    "Hong Kong": 0.873,
+    "Munich": 0.0,
+    "New York": 0.0,
+    "Singapore": 0.0,
+    "Toronto": 0.0,
+    "Berlin": 0.0,
+    "Sydney": 0.0,
+    "Taipei": 0.953,
+    "Tokyo": 0.994
+  },
+  "price_missing_by_city_true": {
+    "Amsterdam": 0.0,
+    "Dublin": 0.583,
+    "Hong Kong": 0.0,
+    "Munich": 0.0,
+    "New York": 0.0,
+    "Singapore": 0.0,
+    "Toronto": 0.0,
+    "Berlin": 0.0,
+    "Sydney": 0.0,
+    "Taipei": 0.0,
+    "Tokyo": 0.2
+  },
+  "exact_duplicates_removed": 403,
+  "consumer_missing": 0.5886,
+  "bathrooms_zero_by_city": {
+    "Amsterdam": 0.004,
+    "Berlin": 0.004,
+    "Dublin": 0.006,
+    "Hong Kong": 0.008,
+    "Munich": 1.0,
+    "New York": 0.021,
+    "Singapore": 1.0,
+    "Sydney": 0.004,
+    "Taipei": 1.0,
+    "Tokyo": 0.005,
+    "Toronto": 0.003
+  },
+  "rows_missing_price": 5421,
+  "price_outliers_removed": {
+    "below_floor": 36,
+    "above_ceiling": 55,
+    "floor": 10,
+    "ceiling": 5000
+  },
+  "clean_rows": 80271,
+  "clean_cols": 22
+}
