@@ -61,7 +61,7 @@ with right:
                 help=f"Share of {room.lower()} listings in {city} priced below this estimate.")
 
     if len(peers) >= 20:
-        fig = go.Figure(go.Histogram(x=np.log(peers.price), nbinsx=50, marker_color="#c9d9ee",
+        fig = go.Figure(go.Histogram(x=np.log(peers.price), nbinsx=50, marker_color="#cdd9ea",
                                      hovertemplate="%{y:,} listings<extra></extra>", name="Listings"))
         fig.add_vrect(x0=np.log(p.q10), x1=np.log(p.q90), fillcolor=BLUE, opacity=.10, line_width=0)
         fig.add_vline(x=np.log(p["median"]), line_color=BLUE, line_width=2.5,

@@ -95,7 +95,7 @@ rows["host_reliability"] = rows.response_rate * rows.acceptance_rate
 pp = predict(bundle, rows)
 fig = go.Figure()
 fig.add_scatter(x=np.r_[grid, grid[::-1]], y=np.r_[pp.q90, pp.q10[::-1]], fill="toself",
-                fillcolor="rgba(37,125,224,.12)", line=dict(width=0), hoverinfo="skip", name="80% range")
+                fillcolor="rgba(43,98,166,.12)", line=dict(width=0), hoverinfo="skip", name="80% range")
 fig.add_scatter(x=grid, y=pp["median"], mode="lines+markers", line=dict(color=BLUE, width=2),
                 marker=dict(size=8), name="Estimate",
                 hovertemplate=f"{LABELS[feat]} = %{{x}}<br>$%{{y:.0f}}<extra></extra>")

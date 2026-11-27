@@ -88,6 +88,9 @@ def clean(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     # --- 4. decode / rename ------------------------------------------------
     df["city"] = df["city"].map(CITY_NAMES).fillna(df["city"])
     df["room_type"] = df["room_type"].map(ROOM_TYPES)
+    # the source labels Sydney as "North America"
+    log["sydney_area_fixed"] = int((df["city"].eq("Sydney") & df["area"].ne("Oceania")).sum())
+    df.loc[df["city"].eq("Sydney"), "area"] = "Oceania"
     df = df.rename(columns={
         "reply time": "replies_within_day",
         "guest favourite": "guest_favourite",

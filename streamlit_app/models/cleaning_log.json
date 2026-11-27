@@ -31,6 +31,7 @@
   },
   "exact_duplicates_removed": 403,
   "consumer_missing": 0.5886,
+  "sydney_area_fixed": 14263,
   "bathrooms_zero_by_city": {
     "Amsterdam": 0.004,
     "Berlin": 0.004,

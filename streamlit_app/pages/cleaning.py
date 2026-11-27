@@ -40,6 +40,7 @@ with c2:
 - **`consumer` dropped**: it's a rating that only exists for North American listings ({log['consumer_missing']:.0%} missing).
 - **`bathrooms = 0` treated as missing**: Munich, Singapore and Taipei report 0 for every listing.
 - **`host since` kept** as host tenure in years.
+- **Sydney's region corrected**: the source labels its {log.get('sydney_area_fixed', 0):,} listings as North America; they're now Oceania.
 """)
 
 st.divider()
